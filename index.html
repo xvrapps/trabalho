@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mercado Livre ʀᴇᴍɪx  — A loja onde o produto é o conhecimento!</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ml-top-yellow: #FFF159; 
+      --ml-yellow: #FFF159;
+      --ml-blue: #3483FA;
+      --ml-blue-hover: #2968C8;
+      --bg-white: #FFFFFF;
+      --text-dark: #333333;
+      --muted:#666666;
+      --card-radius:12px;
+      --max-width:1200px;
+      font-family:'Proxima Nova', 'Poppins', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg-white);color:var(--text-dark);-webkit-font-smoothing:antialiased}
+
+    header{position:fixed;inset:0 0 auto 0;z-index:40}
+    .topbar{background:var(--ml-top-yellow);display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid rgba(0,0,0,0.06);width:100%}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;cursor:pointer}
+    .brand .logo{background:linear-gradient(90deg,#fff 0%, #fff4 100%);padding:6px 10px;border-radius:6px;display:flex;align-items:center;gap:8px}
+    .brand .logo .mr{font-weight:900;color:var(--text-dark)}
+    .brand .logo .remix{color:var(--ml-blue);font-weight:800}
+
+    .searchwrap{flex:1;display:flex;justify-content:center}
+    .searchbar{max-width:720px;width:100%;display:flex;background:white;padding:6px;border-radius:28px;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .searchbar input{flex:1;border:0;padding:12px 14px;border-radius:20px;font-size:15px}
+    .searchbar button{background:var(--ml-blue);border:0;color:white;padding:10px 16px;border-radius:20px;margin-left:8px;cursor:pointer}
+    .searchbar button:hover{background:var(--ml-blue-hover)}
+
+    .top-icons{display:flex;gap:10px;align-items:center}
+    .icon-btn{background:transparent;border:0;padding:6px;border-radius:8px;cursor:pointer}
+
+    .global-warning{background:#ff4d4f;color:white;padding:10px 16px;text-align:center;font-weight:600}
+
+
+    main{max-width:var(--max-width);margin:120px auto 40px;padding:0 16px;display:grid;grid-template-columns:280px 1fr;gap:20px}
+
+
+    .sidebar{background:#fff;border:1px solid #efefef;padding:12px;border-radius:10px;height:fit-content;position:relative}
+    .sidebar .toggle{position:absolute;right:10px;top:10px;cursor:pointer;border:0;background:transparent}
+    .categories{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .cat{padding:10px;border-radius:8px;cursor:pointer;display:flex;gap:10px;align-items:center}
+    .cat:hover{background:#f6f6f6}
+
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border-radius:var(--card-radius);box-shadow:0 4px 8px rgba(0,0,0,0.04);overflow:hidden;border:1px solid #eee;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 10px 20px rgba(0,0,0,0.08)}
+    .card .imgwrap{height:170px;background:#fafafa;display:flex;align-items:center;justify-content:center}
+    .card img{max-width:100%;max-height:100%;object-fit:cover}
+    .card .body{padding:12px;display:flex;flex-direction:column;gap:8px}
+    .card h3{margin:0;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .card .actions{display:flex;gap:8px;margin-top:auto}
+    .btn{padding:9px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--ml-blue);color:white}
+    .btn-primary:hover{background:var(--ml-blue-hover)}
+    .btn-ghost{background:transparent;border:1px solid #ddd;color:var(--text-dark)}
+
+    
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+    .modal .sheet{background:white;border-radius:12px;max-width:1100px;width:100%;display:grid;grid-template-columns:1fr 360px;gap:18px;padding:18px}
+    .sheet .gallery{display:flex;flex-direction:column;gap:8px}
+    .sheet .gallery .mainimg{height:360px;background:#f6f6f6;border-radius:8px;display:flex;align-items:center;justify-content:center}
+    .sheet .info h2{margin:0 0 6px}
+    .price{color:#999;text-decoration:line-through}
+    .free-note{margin-top:8px;color:#2a7a2a;font-weight:700}
+    .examples{margin-top:12px}
+
+
+    #remixPage{display:none;max-width:var(--max-width);margin:0 auto;padding:12px}
+    .steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .step-card{border:1px solid #eee;padding:12px;border-radius:10px;cursor:pointer;transition:transform .12s}
+    .step-card:hover{transform:translateY(-6px);box-shadow:0 8px 16px rgba(0,0,0,0.05)}
+
+    
+    footer{background:#fafafa;border-top:1px solid #eee;padding:18px;margin-top:20px}
+
+ 
+    @media(max-width:1000px){
+      main{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .modal .sheet{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .cards{grid-template-columns:1fr}
+      .topbar{padding:10px}
+      .brand{font-size:16px}
+      .searchbar input{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="global-warning">🚨 AVISO: Este site é uma PARÓDIA EDUCATIVA criada para apresentação escolar sobre Cibercultura e Cultura Remix. Não é afiliado ao Mercado Livre. 🚨</div>
+
+  <header class="topbar">
+    <div class="brand" onclick="goHome()">
+      <div class="logo"><div class="mr"></div><div class="remix">Mercado Livre 𝗥𝗘𝗠𝗜𝗫</div></div>
+    </div>
+
+    <div class="searchwrap">
+      <div class="searchbar" role="search">
+        <input id="searchInput" type="search" placeholder="Buscar no Mercado Remix — ex: mashup, meme, licenças" aria-label="Buscar" />
+        <button id="searchBtn">🔎 Buscar</button>
+      </div>
+    </div>
+
+    <div class="top-icons">
+      <button class="icon-btn" title="Favoritos">♡</button>
+      <button class="icon-btn" title="Carrinho">🛒</button>
+      <button class="icon-btn" title="Perfil">👤</button>
+    </div>
+  </header>
+
+  <main>
+    <div style="display:flex;gap:18px;max-width:var(--max-width);margin:0 auto;padding:0 16px;">
+      <aside class="sidebar" id="sidebar">
+        <button class="toggle" onclick="toggleSidebar()">☰</button>
+        <h3>Categorias</h3>
+        <div class="categories">
+          <div class="cat" onclick="openProduct('cibercultura')">📱 Cibercultura</div>
+          <div class="cat" onclick="openProduct('cultura')">🎨 Cultura Remix</div>
+          <div class="cat" onclick="openProduct('legais')">⚖️ Aspectos Legais</div>
+          <div class="cat" onclick="showRemix()">♻️ Remix com Consciência</div>
+        </div>
+      </aside>
+
+      <section style="flex:1">
+        <h1 style="margin:0 0 12px;font-size:22px">Mercado Remix – A loja onde o produto é o conhecimento!</h1>
+
+        <div class="cards" id="cardsContainer">
+
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+
+  <div class="modal" id="modal">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="gallery">
+        <div class="mainimg"><img id="modalImg" src="" alt="Imagem" style="max-width:100%;max-height:100%;border-radius:8px"/></div>
+        <div style="display:flex;gap:8px;justify-content:center" id="thumbs"></div>
+      </div>
+      <div class="info">
+        <h2 id="modalTitle">Título</h2>
+        <div class="price" id="modalPrice">R$ 0,00</div>
+        <div class="free-note">💡 Este conhecimento é grátis! Educação não tem preço.</div>
+        <div id="modalDesc" style="margin-top:12px;max-height:320px;overflow:auto"></div>
+
+        <div class="examples">
+          <h4>Exemplo prático</h4>
+          <div id="modalExample"></div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:8px">
+          <button class="btn btn-primary" id="learnBtn">Aprender Agora ✅</button>
+          <button class="btn btn-ghost" id="moreBtn">Ver Mais Exemplos 🔍</button>
+        </div>
+        <div style="text-align:right;margin-top:8px"><button onclick="closeModal()" class="btn-ghost">Fechar</button></div>
+      </div>
+    </div>
+  </div>
+
+
+  <section id="remixPage" style="display:none;max-width:var(--max-width);margin:40px auto;padding:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Remix com Consciência</h2>
+      <button onclick="goHome()" class="btn-ghost">Voltar</button>
+    </div>
+    <p>Objetivo: criar remixes com responsabilidade e criatividade. Siga as etapas abaixo.</p>
+
+    <div class="steps">
+      <div class="step-card" onclick="toggleStep(this)"><h3>1. Discussão em grupo 🗣</h3><p>Debata referências e limites.</p></div>
+      <div class="step-card" onclick="toggleStep(this)"><h3>2. Pesquisa guiada 🔍</h3><p>Busque licenças e exemplos.</p></div>
+      <div class="step-card" onclick="toggleStep(this)"><h3>3. Produção Criativa 🎨</h3><p>Faça seu remix com crédito.</p></div>
+      <div class="step-card" onclick="toggleStep(this)"><h3>4. Apresentação 👩‍🏫</h3><p>Mostre o processo e cite fontes.</p></div>
+    </div>
+
+    <div style="margin-top:12px;border:1px solid #eee;padding:12px;border-radius:10px">
+      <h3>Envie seu meme (simulação)</h3>
+      <input type="file" id="fileInput" accept="image/*,audio/*,video/*" />
+      <textarea id="descInput" placeholder="Descreva seu remix" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #eaeaea" rows="4"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn btn-primary" onclick="fakeUpload()">Enviar (simulação)</button>
+        <button class="btn-ghost" onclick="resetUpload()">Limpar</button>
+      </div>
+      <div id="uploadMsg" style="margin-top:8px;color:green;display:none">Enviado localmente! (simulação)</div>
+    </div>
+  </section>
+
+  <footer style="max-width:var(--max-width);margin:20px auto;padding:12px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#">Sobre</a>
+        <a href="#">Ajuda</a>
+        <a href="#">Política</a>
+        <a href="#">Contato</a>
+      </div>
+      <div>📚 Trabalho  3° 4 Representantes: Matheus, Mariana, Neiliane, Marcos, Matheus, Vitoria Rhaysa.</div>
+    </div>
+  </footer>
+
+  <script>
+
+    const products = {
+      cibercultura:{id:'cibercultura',title:'Cibercultura 📱',short:'Conjunto de práticas digitais que conectam pessoas, ideias e memes.',img:'cb.jpeg',desc:`<p><strong>O Wi-Fi que conecta mentes!</strong> A cibercultura refere-se às práticas, linguagens e comunidades que surgem com a internet — de fóruns a redes sociais.</p><p>📱 Exemplos: memes, comunidades online, cultura participativa.</p>` ,example:`<a href="https://www.youtube.com/results?search_query=cibercultura" target="_blank">Vídeos sobre Cibercultura</a>`},
+      cultura:{id:'cultura',title:'Cultura Remix 🎨',short:'Misture, remixe e crie! Memes, mashups e fanfics explicados.',img: 'rmx.jpeg',desc:`<p><strong>Pegue uma música, misture com um meme — nasceu um remix!</strong> A cultura remix é a recombinação criativa de materiais existentes.</p><p>🎨 Exemplos: mashups, fanarts, GIFs remediados.</p>`,example:`<a href="https://www.youtube.com/watch?v=tWs1E2BfNZE&list=RDtWs1E2BfNZE&start_radio=1" target="_blank">Exemplos de remix</a>`},
+      legais:{id:'legais',title:'Aspectos Legais ⚖️',short:'Entenda licenças, direitos e o que pode (ou não) ser remixado.',img: 'cc.jpg',desc:`<p><strong>Nem tudo pode ser remixado sem cuidado.</strong> Entenda Creative Commons, domínio público e uso justo.</p><ul><li>Domínio Público</li><li>Creative Commons</li><li>Quando pedir permissão</li></ul>`,example:`<a href="https://creativecommons.org" target="_blank">Creative Commons</a>`}
+    };
+
+
+    const container = document.getElementById('cardsContainer');
+    Object.values(products).forEach(p=>{
+      const el = document.createElement('div');el.className='card';
+      el.innerHTML = `
+        <div class="imgwrap"><img src="${p.img}" alt="${p.title}"></div>
+        <div class="body">
+          <h3>${p.title}</h3>
+          <p>${p.short}</p>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="openProduct('${p.id}')">Aprender Agora ✅</button>
+            <button class="btn btn-ghost" onclick="openProduct('${p.id}')">Ver mais</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(el);
+    });
+    document.getElementById('searchBtn').addEventListener('click',()=>{alert('Busca simulada! Use termos como: mashup, meme, licenças.');});
+    document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter'){alert('Busca simulada!');}});
+
+ 
+    function openProduct(id){
+      const p = products[id];
+      if(!p) return;
+      document.getElementById('modalImg').src = p.img;
+      document.getElementById('modalTitle').innerText = p.title;
+      document.getElementById('modalPrice').innerText = 'R$ 49,90';
+      document.getElementById('modalDesc').innerHTML = p.desc;
+      document.getElementById('modalExample').innerHTML = p.example;
+      document.getElementById('modal').style.display='flex';
+
+      document.getElementById('learnBtn').onclick = ()=>alert('Você já está aprendendo! ✅');
+      document.getElementById('moreBtn').onclick = ()=>alert('Ver mais exemplos (simulado). 🔍');
+    }
+    function closeModal(){document.getElementById('modal').style.display='none'}
+    document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal')) closeModal()});
+
+    function svgDataUrl(id,title){
+      const bg = id==='#cultura'? '#fff7e6' : id==='#legais'? '#e8f0ff' : '#f0fff0';
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>
+  <rect width='100%' height='100%' fill='${bg}'/>
+  <text x='50%' y='50%' font-family='Poppins, Arial' font-size='48' text-anchor='middle' fill='#333' dominant-baseline='middle'>${escapeHtml(title)}</text>
+</svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+    function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+
+    function toggleSidebar(){const sb=document.getElementById('sidebar');sb.style.display = sb.style.display==='none'? 'block' : 'none'}
+
+   
+    function showRemix(){document.querySelector('main').style.display='none';document.getElementById('remixPage').style.display='block';window.scrollTo(0,0)}
+    function goHome(){document.querySelector('main').style.display='block';document.getElementById('remixPage').style.display='none';closeModal();window.scrollTo(0,0)}
+
+    function toggleStep(el){el.style.background = el.style.background? '': '#fbfbfb'}
+
+
+    const fileInput = document.getElementById('fileInput');
+    fileInput.addEventListener('change',()=>{
+      const f = fileInput.files[0];
+      if(!f) return;document.getElementById('uploadMsg').style.display='block';setTimeout(()=>document.getElementById('uploadMsg').style.display='none',2500);
+    });
+    function fakeUpload(){document.getElementById('uploadMsg').style.display='block';setTimeout(()=>document.getElementById('uploadMsg').style.display='none',2500)}
+    function resetUpload(){fileInput.value='';document.getElementById('descInput').value='';}
+    goHome();
+  </script>
+</body>
+</html>
